@@ -14,12 +14,12 @@ const PROJECTS = [
 // Work images only (stickers, placeholder, preview and profile omitted).
 const IMAGES = [
     "okxgrowth.jpg", "okxgrowth2.jpg", "okxgrowth3.jpg", "okxgrowth-campaigns-poster.jpg", "okxgrowth-poster.jpg",
-    "mockupstudio.png", "mockupstudio2.png",
+    "mockupstudio.png",
     "nostaigia.jpg", "nostaigia2.jpg", "nostaigia3.jpg", "nostaigia4.jpg",
     "tairot.jpg", "tairot2.jpg", "tairot3.png",
     "hostilearchitecture.jpg", "hostilearchitecture2.jpg", "hostilearchitecture3.jpg", "hostilearchitecture4.jpg", "hostilearchitecture5.jpg",
     "hostilearchitecture-conceptual.jpg", "hostilearchitecture-conceptual2.jpg", "hostilearchitecture-conceptual3.jpg", "hostilearchitecture-conceptual4.jpg", "hostilearchitecture-research.jpg",
-    "pricewise.jpg",
+    "pricewise.jpg", "pricewise2.jpg"
 ];
 
 // Tunables
