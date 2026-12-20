@@ -46,7 +46,7 @@
 
         transform: scaleY(0);
         transform-origin: top;
-        transition: transform 0.35s ease-out;
+        transition: transform var(--motion-slow) ease-out;
 
         z-index: 98;
         pointer-events: none;
@@ -78,7 +78,7 @@
 
     #nav li {
         opacity: 0;
-        transition: opacity 0.3s ease-out;
+        transition: opacity var(--motion-base) ease-out;
     }
 
     body.menu-open #nav li {
@@ -105,7 +105,7 @@
     body.menu-open #nav li:nth-child(5) { transition-delay: 0.52s; }
 
     #logo {
-        transition: opacity 0.2s ease-out;
+        transition: opacity var(--motion-fast) ease-out;
     }
 
     #footer {

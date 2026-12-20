@@ -39,13 +39,13 @@ function initialiseDesktop() {
 
 function openMenu() {
     menu.hide();
-    close.fadeIn(150);
+    close.fadeIn(200);
     body.addClass("menu-open");
 }
 
 function closeMenu() {
     close.hide();
-    menu.fadeIn(150);
+    menu.fadeIn(200);
     body.removeClass("menu-open");
 }
 
@@ -63,6 +63,13 @@ function toggleAppearance() {
     else userPreference = 1 - userPreference;
 
     sessionStorage.setItem("wilsonchangjy-preference", userPreference ? 1 : 0);
+
+    // Fade every colour across the switch rather than snapping (see html.theme-fade in style.css)
+    const root = document.documentElement;
+    const fade = parseFloat(getComputedStyle(root).getPropertyValue("--motion-base")) * 1000;
+    root.classList.add("theme-fade");
+    clearTimeout(toggleAppearance.timer);
+    toggleAppearance.timer = setTimeout(() => root.classList.remove("theme-fade"), fade);
 
     displayAppearance();
 }

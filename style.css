@@ -7,9 +7,33 @@
 html {
     scroll-behavior: smooth;
 
-    /* Fallback until header.js measures the real header (it loads in asynchronously),
-       so full-height sections don't render as a short bar while waiting */
+    /* Fallback until header.js measures the real header, so full-height sections are the right
+       height from the first frame */
     --header-height: 69px;
+
+    /* Motion: fast for hover and colour feedback, base for things fading or rising into place,
+       slow for large surfaces (the mobile menu), stagger between items that appear in sequence */
+    --motion-fast: 0.2s;
+    --motion-base: 0.3s;
+    --motion-slow: 0.35s;
+    --motion-stagger: 0.08s;
+}
+
+/* Applied briefly by header.js while switching light/dark, so every colour fades instead of snapping */
+html.theme-fade,
+html.theme-fade * {
+    transition: color var(--motion-base) ease-out, background-color var(--motion-base) ease-out, border-color var(--motion-base) ease-out !important;
+}
+
+@keyframes rise-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
+
+@keyframes fade-out {
+    to { opacity: 0; }
 }
 
 html.gallery-page,
@@ -37,7 +61,7 @@ body {
 a {
     text-decoration: none;
     color: light-dark(var(--content-secondary-light), var(--content-secondary-dark));
-    transition: 0.2s;
+    transition: var(--motion-fast);
 }
 
 a:hover, a:active {
@@ -80,7 +104,7 @@ h4 {
 h5 {
     font-size: 24px;
     font-weight: 400;
-    transition: 0.2s;
+    transition: var(--motion-fast);
 }
 
 section {
@@ -190,7 +214,7 @@ svg {
 .filter {
     cursor: pointer;
     color: light-dark(var(--content-secondary-light), var(--content-secondary-dark));
-    transition: 0.2s;
+    transition: var(--motion-fast);
 }
 
 .filter:hover {
@@ -209,6 +233,36 @@ svg {
 .bottom-align {
     position: absolute;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 24px);
+}
+
+/* Shimmer placeholder while an image loads. Usage: <img class="skeleton" onload="this.classList.add('loaded')">.
+   The image needs a size before it loads (a fixed height, or width/height attributes) for the shimmer to show. */
+.skeleton {
+    background-color: light-dark(#ececec, #242424);
+    background-image: linear-gradient(90deg, transparent 40%, light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.07)) 50%, transparent 60%);
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+.skeleton.loaded {
+    background: none;
+    animation: none;
+}
+
+@keyframes skeleton-shimmer {
+    from { background-position: 150% 0; }
+    to { background-position: -150% 0; }
+}
+
+/* Work page filter: visible cards fade out, then the new set rises in one after another (work.js sets --i) */
+.card.fade-out {
+    animation: fade-out var(--motion-fast) ease-out forwards;
+}
+
+.card.rise-in {
+    animation: rise-in var(--motion-base) ease-out backwards;
+    animation-delay: calc(var(--i, 0) * var(--motion-stagger));
 }
 
 .card {
@@ -328,24 +382,8 @@ svg {
     width: 100%;
     height: auto;
 
-    background-color: light-dark(#ececec, #242424);
-    background-image: linear-gradient(90deg, transparent 40%, light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.07)) 50%, transparent 60%);
-    background-size: 200% 100%;
-    background-repeat: no-repeat;
-    animation: gallery-shimmer 1.5s ease-in-out infinite;
-
     pointer-events: none;
     -webkit-user-drag: none;
-}
-
-.gallery-tile img.loaded {
-    background: none;
-    animation: none;
-}
-
-@keyframes gallery-shimmer {
-    from { background-position: 150% 0; }
-    to { background-position: -150% 0; }
 }
 
 .gallery-tile h5 {
@@ -420,6 +458,15 @@ svg {
 
 #landing-background video.active {
     opacity: 1;
+}
+
+/* Each word of "Hello World, I'm Wilson C" rises into place on load, one after another. Pure CSS, so the
+   text is in the HTML for crawlers. .word is a span: the #hello-world prefix out-ranks the tablet
+   "span { display: none }" rule in responsive.css. */
+#hello-world .word {
+    display: inline-block;
+    animation: rise-in var(--motion-base) ease-out backwards;
+    animation-delay: calc(0.2s + var(--i) * var(--motion-stagger));
 }
 
 #hello-world {
@@ -524,7 +571,7 @@ svg {
     top: 0;
     z-index: 99;
     padding: 20px 24px;
-    min-height: 29px; /* reserves the header's height (69px with padding) before header.html loads */
+    min-height: 29px; /* keeps the header at 69px (with padding) while the web font loads */
     background-color: light-dark(var(--background-light), var(--background-dark));
 
     -webkit-touch-callout: none;
@@ -575,7 +622,7 @@ svg {
     height: 18px;
 
     background-color: currentColor;
-    transition: 0.2s;
+    transition: var(--motion-fast);
     -webkit-mask: url(resources/icons/link.svg) no-repeat center / contain;
     mask: url(resources/icons/link.svg) no-repeat center / contain;
 }
@@ -627,5 +674,9 @@ svg {
     img, div {
         grid-column-start: span 2;
         width: 100%;
+    }
+
+    img {
+        height: auto; /* the width/height attributes only set the shape, so the skeleton is square before the photo loads */
     }
 }

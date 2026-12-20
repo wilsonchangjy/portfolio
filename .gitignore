@@ -10,3 +10,8 @@ entities.json
 
 # Claude Code worktrees (contain .git files that get treated as gitlinks)
 .claude/
+# Jekyll build output and local gems
+_site/
+.jekyll-cache/
+vendor/
+.bundle/

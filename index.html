@@ -1,3 +1,5 @@
+---
+---
 <!DOCTYPE html>
 <html Lang="en">
     <head>
@@ -6,11 +8,11 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
         <meta http-equiv="X-UA-Compatible">
-        <meta property="description" content="Wilson Chang is a product designer and occasional creative technologist whose work is centred around bridging human-computer interactions."/>
+        <meta name="description" content="Wilson Chang is a product designer, design engineer and occasional creative technologist based in Singapore, whose work is centred around bridging human-computer interactions.">
         <meta property="og:image" content="https://wilsonchangjy.com/resources/images/preview.jpg"> 
         <meta property="og:site_name" content="Wilson C">
         <meta property="og:title" content="Wilson C">
-        <meta property="og:description" content="Wilson Chang is a product designer and occasional creative technologist whose work is centred around bridging human-computer interactions." />
+        <meta property="og:description" content="Wilson Chang is a product designer, design engineer and occasional creative technologist based in Singapore, whose work is centred around bridging human-computer interactions." />
         <meta property="og:url" content="https://wilsonchangjy.com">
         <link rel="stylesheet" href="/style.css">
         <link rel="stylesheet" href="/responsive.css">
@@ -19,7 +21,9 @@
         <script src="https://code.jquery.com/jquery-3.6.3.min.js"></script>
     </head>
     <body>
-        <div id="header"></div>
+        <div id="header">
+            {% include header.html %}
+        </div>
         <section id="landing" class="gradient dark-mode">
             <div id="landing-span"></div>
             <div id="landing-background">
@@ -27,8 +31,8 @@
                 <video muted playsinline preload="auto"></video>
             </div>
             <div id="hello-world" class="primary">
-                <h1 class="translucent">Hello World,</h1>
-                <h1>I'm Wilson C</h1>
+                <h1 class="translucent"><span class="word" style="--i: 0">Hello</span> <span class="word" style="--i: 1">World,</span></h1>
+                <h1><span class="word" style="--i: 2">I'm</span> <span class="word" style="--i: 3">Wilson</span> <span class="word" style="--i: 4">C</span></h1>
             </div>
         </section>
         <section id="content">
@@ -48,7 +52,7 @@
                 <div class="grid">
                     <a href="/work/okx-growth" class="card" data-video="okxgrowth-thumbnail">
                         <div class="thumbnail bottom-12">
-                            <img src="/resources/images/okxgrowth.jpg">
+                            <img class="skeleton" onload="this.classList.add('loaded')" src="/resources/images/okxgrowth.jpg" alt="OKX&rsquo;s Bitcoin price page on a laptop and a phone">
                             <video muted loop playsinline preload="none"></video>
                         </div>
                         <h5 class="primary bottom-4">OKX Growth Suite</h5>
@@ -56,7 +60,7 @@
                     </a>
                     <a href="/work/mockup-studio" class="card" data-video="mockupstudio-thumbnail">
                         <div class="thumbnail bottom-12">
-                            <img src="/resources/images/mockupstudio.png">
+                            <img class="skeleton" onload="this.classList.add('loaded')" src="/resources/images/mockupstudio.png" alt="Mockup Studio editor with a foldable phone selected, showing its move controls and media replacement labels">
                             <video muted loop playsinline preload="none"></video>
                         </div>
                         <h5 class="primary bottom-4">Mockup Studio</h5>
@@ -64,7 +68,7 @@
                     </a>
                     <a href="/work/tairot" class="card" data-video="tairot">
                         <div class="thumbnail bottom-12">
-                            <img src="/resources/images/tairot.jpg">
+                            <img class="skeleton" onload="this.classList.add('loaded')" src="/resources/images/tairot.jpg" alt="tAIrot on a phone, with an ASCII-art Queen of Cups tarot card floating above it">
                             <video muted loop playsinline preload="none"></video>
                         </div>
                         <h5 class="primary bottom-4">tAIrot</h5>
@@ -72,7 +76,7 @@
                     </a>
                     <a href="/work/hostile-architecture" class="card" data-video="hostilearchitecture-thumbnail">
                         <div class="thumbnail bottom-12">
-                            <img src="/resources/images/hostilearchitecture.jpg">
+                            <img class="skeleton" onload="this.classList.add('loaded')" src="/resources/images/hostilearchitecture.jpg" alt="A hand turning the red and black cover of The Average Singaporean&rsquo;s Guide to Hostile Architecture">
                             <video muted loop playsinline preload="none"></video>
                         </div>
                         <h5 class="primary bottom-4">The Average Singaporean's Guide to Hostile Architecture</h5>
@@ -107,12 +111,10 @@
                 </div>
             </div>
         </section>
-        <div id="footer"></div>
+        <div id="footer">
+            {% include footer.html %}
+        </div>
         <script src="/index.js"></script>
         <script src="/work.js"></script>
-        <script>
-            $("#header").load("/header.html");
-            $("#footer").load("/footer.html");
-        </script>
     </body>
 </html>

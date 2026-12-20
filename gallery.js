@@ -118,7 +118,7 @@ function buildBlock() {
             tile.draggable = false;
             tile.style.width = `${h * aspectOf(f)}px`; // image renders at height h
             tile.innerHTML =
-                `<img src="/resources/images/${f}" alt="${project.title}" style="aspect-ratio: ${aspectOf(f)}" draggable="false" decoding="async" onload="this.classList.add('loaded')">` +
+                `<img class="skeleton" src="/resources/images/${f}" alt="${project.title}" style="aspect-ratio: ${aspectOf(f)}" draggable="false" decoding="async" onload="this.classList.add('loaded')">` +
                 `<p class="caption primary">${project.title}</p>`;
             rowEl.appendChild(tile);
         });

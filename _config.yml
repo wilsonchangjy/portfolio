@@ -1,0 +1,13 @@
+# GitHub Pages builds this site with Jekyll on every push. The only feature used is includes:
+# _includes/header.html and _includes/footer.html are written into every page at build time,
+# so each page ships with its nav and footer already in the HTML.
+#
+# A page only gets its includes if it starts with a front matter block (two "---" lines).
+# Preview locally with: bundle install, then bundle exec jekyll serve
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - mempalace.yaml
+  - entities.json
